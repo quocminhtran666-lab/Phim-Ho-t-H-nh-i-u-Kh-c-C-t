@@ -8,43 +8,108 @@
 
     <title>HOẠT HÌNH ĐIÊU KHẮC CÁT</title>
 
-    <meta name="description" content="Khám phá thế giới phim hoạt hình điêu khắc cát Trung Quốc.">
+    <meta name="description" content="Khám phá thư viện phim hoạt hình điêu khắc cát Trung Quốc.">
+
+    <meta name="theme-color" content="#080d18">
 
     <link rel="stylesheet" href="style.css">
-
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-        <h1>HOẠT HÌNH ĐIÊU KHẮC CÁT</h1>
-        <p>Thế giới phim hoạt hình Trung Quốc!</p>
+    <header class="header">
+        <a href="#" class="logo">
+            <span class="logo-icon">✦</span>
+            <span>HOẠT HÌNH <strong>ĐIÊU KHẮC CÁT</strong></span>
+        </a>
+
+        <nav>
+            <a href="#home">Trang chủ</a>
+            <a href="#movies">Thư viện phim</a>
+        </nav>
     </header>
 
     <main>
 
-        <section class="welcome">
-            <h2>Chào mừng bạn!</h2>
-            <p>
-                Khám phá những bộ phim hoạt hình điêu khắc cát
-                đặc sắc tại đây.
-            </p>
+        <!-- BANNER -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="hero-label">THE CINEMATIC COLLECTION</span>
+
+                <h1>
+                    THẾ GIỚI<br>
+                    <span>HOẠT HÌNH ĐIÊU KHẮC CÁT</span>
+                </h1>
+
+                <p>
+                    Khám phá những câu chuyện đặc sắc,
+                    hành trình kỳ thú và thế giới hoạt hình Trung Quốc.
+                </p>
+
+                <a href="#movies" class="hero-button">
+                    KHÁM PHÁ NGAY <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-decoration">
+                <span>FILM</span>
+                <span>COLLECTION</span>
+                <span>2026</span>
+            </div>
         </section>
 
-        <section class="movies-section">
+        <!-- THƯ VIỆN PHIM -->
+        <section class="movies-section" id="movies">
 
-            <h2>Danh sách phim</h2>
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">EXPLORE THE COLLECTION</span>
+                    <h2>THƯ VIỆN PHIM</h2>
+                    <p>Khám phá những bộ phim nổi bật.</p>
+                </div>
 
-            <input
-                type="search"
-                id="search-input"
-                placeholder="Tìm kiếm tên phim..."
-                autocomplete="off"
-            >
+                <div class="movie-count" id="movie-count">
+                    Đang tải phim...
+                </div>
+            </div>
 
+            <!-- THANH TÌM KIẾM -->
+            <div class="filter-area">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Tìm kiếm tên phim..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="filter-controls">
+
+                    <select id="category-filter">
+                        <option value="">Tất cả thể loại</option>
+                    </select>
+
+                    <select id="year-filter">
+                        <option value="">Tất cả năm</option>
+                    </select>
+
+                    <select id="sort-filter">
+                        <option value="default">Mặc định</option>
+                        <option value="newest">Mới nhất</option>
+                        <option value="oldest">Cũ nhất</option>
+                        <option value="az">Tên A - Z</option>
+                    </select>
+
+                </div>
+            </div>
+
+            <!-- DANH SÁCH PHIM -->
             <div id="movie-list">
-                <p>Đang tải danh sách phim...</p>
+                <p class="loading">Đang tải danh sách phim...</p>
             </div>
 
         </section>
@@ -52,7 +117,9 @@
     </main>
 
     <footer>
-        <p>© 2026 - HOẠT HÌNH ĐIÊU KHẮC CÁT</p>
+        <div class="footer-logo">HOẠT HÌNH ĐIÊU KHẮC CÁT</div>
+        <p>Khám phá thế giới hoạt hình Trung Quốc.</p>
+        <span>© 2026 - ALL RIGHTS RESERVED</span>
     </footer>
 
 </body>

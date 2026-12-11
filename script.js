@@ -1,3 +1,4 @@
+
 "use strict";
 
 // ======================================
@@ -10,9 +11,18 @@ let movies = [];
 const movieList = document.getElementById("movie-list");
 const searchInput = document.getElementById("search-input");
 const categoryFilter = document.getElementById("category-filter");
-const yearFilter = document.getElementById("year-filter");
 const sortFilter = document.getElementById("sort-filter");
 const movieCount = document.getElementById("movie-count");
+
+// Danh sách thể loại cố định
+const categories = [
+    "Tu tiên",
+    "Đô thị",
+    "Linh dị",
+    "Tình cảm",
+    "Huyền huyễn",
+    "Đời thường"
+];
 
 // ======================================
 // 1. TẢI DỮ LIỆU PHIM
@@ -38,25 +48,22 @@ async function loadMovies() {
     } catch (error) {
         console.error("Lỗi:", error);
 
-        movieList.innerHTML =
-            '<p class="empty-message">Không thể tải danh sách phim. Vui lòng thử lại sau.</p>';
+        if (movieList) {
+            movieList.innerHTML =
+                '<p class="empty-message">Không thể tải danh sách phim. Vui lòng thử lại sau.</p>';
+        }
 
-        movieCount.textContent = "Không tải được phim";
+        if (movieCount) {
+            movieCount.textContent = "Không tải được phim";
+        }
     }
 }
 
 // ======================================
-// 2. TẠO BỘ LỌC TỰ ĐỘNG
+// 2. TẠO BỘ LỌC THỂ LOẠI
 // ======================================
 
 function setupFilters() {
-
-    // Lấy danh sách thể loại không trùng
-    const categories = [...new Set(
-        movies
-            .map(movie => movie.category)
-            .filter(Boolean)
-    )].sort();
 
     categoryFilter.innerHTML =
         '<option value="">Tất cả thể loại</option>';
@@ -68,25 +75,6 @@ function setupFilters() {
         option.textContent = category;
 
         categoryFilter.appendChild(option);
-    });
-
-    // Lấy danh sách năm không trùng
-    const years = [...new Set(
-        movies
-            .map(movie => movie.year)
-            .filter(year => year !== null && year !== undefined && year !== "")
-    )].sort((a, b) => Number(b) - Number(a));
-
-    yearFilter.innerHTML =
-        '<option value="">Tất cả năm</option>';
-
-    years.forEach(year => {
-        const option = document.createElement("option");
-
-        option.value = String(year);
-        option.textContent = year;
-
-        yearFilter.appendChild(option);
     });
 }
 
@@ -138,7 +126,7 @@ function displayMovies(list) {
         description.textContent =
             movie.description || "Chưa có mô tả.";
 
-        // Thông tin
+        // Thông tin phim
         const info = document.createElement("p");
         info.className = "movie-info";
 
@@ -156,7 +144,7 @@ function displayMovies(list) {
 
         content.append(title, description, info);
 
-        // Nút xem phim
+        // Nút xem phim YouTube
         if (movie.youtube) {
 
             const watchButton = document.createElement("a");
@@ -184,7 +172,6 @@ function filterMovies() {
 
     const keyword = searchInput.value.trim().toLowerCase();
     const selectedCategory = categoryFilter.value;
-    const selectedYear = yearFilter.value;
     const sortType = sortFilter.value;
 
     let results = movies.filter(movie => {
@@ -202,14 +189,10 @@ function filterMovies() {
             !selectedCategory ||
             movie.category === selectedCategory;
 
-        const matchYear =
-            !selectedYear ||
-            String(movie.year) === selectedYear;
-
-        return matchKeyword && matchCategory && matchYear;
+        return matchKeyword && matchCategory;
     });
 
-    // Sắp xếp
+    // Sắp xếp phim
     if (sortType === "newest") {
         results.sort((a, b) =>
             Number(b.year || 0) - Number(a.year || 0)
@@ -245,8 +228,6 @@ document.addEventListener("DOMContentLoaded", () => {
     searchInput.addEventListener("input", filterMovies);
 
     categoryFilter.addEventListener("change", filterMovies);
-
-    yearFilter.addEventListener("change", filterMovies);
 
     sortFilter.addEventListener("change", filterMovies);
 

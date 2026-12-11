@@ -1,0 +1,46 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101522;
+    color: white;
+}
+
+header {
+    background: #1c2940;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    color: #ffd166;
+    font-size: 30px;
+}
+
+header p {
+    color: #d5dbea;
+}
+
+main {
+    padding: 20px;
+}
+
+h2 {
+    color: #ffd166;
+}
+
+.movie {
+    background: #202c42;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.movie h3 {
+    margin-top: 0;
+    color: #ffd166;
+}

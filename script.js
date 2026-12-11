@@ -22,7 +22,8 @@ const categories = [
     "Linh dị",
     "Tình cảm",
     "Huyền huyễn",
-    "Đời thường"
+    "Đời thường",
+    "Hệ Thống"
 ];
 
 // Chuyển thể loại thành mảng

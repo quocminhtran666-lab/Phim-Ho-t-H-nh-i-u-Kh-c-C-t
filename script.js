@@ -1,4 +1,5 @@
 
+
 "use strict";
 
 // ======================================
@@ -24,6 +25,20 @@ const categories = [
     "Đời thường"
 ];
 
+// Chuyển thể loại thành mảng
+// Hỗ trợ cả dữ liệu cũ dạng chuỗi và dữ liệu mới dạng mảng
+function getCategories(movie) {
+    if (Array.isArray(movie.category)) {
+        return movie.category;
+    }
+
+    if (typeof movie.category === "string" && movie.category) {
+        return [movie.category];
+    }
+
+    return [];
+}
+
 // ======================================
 // 1. TẢI DỮ LIỆU PHIM
 // ======================================
@@ -48,14 +63,10 @@ async function loadMovies() {
     } catch (error) {
         console.error("Lỗi:", error);
 
-        if (movieList) {
-            movieList.innerHTML =
-                '<p class="empty-message">Không thể tải danh sách phim. Vui lòng thử lại sau.</p>';
-        }
+        movieList.innerHTML =
+            '<p class="empty-message">Không thể tải danh sách phim. Vui lòng thử lại sau.</p>';
 
-        if (movieCount) {
-            movieCount.textContent = "Không tải được phim";
-        }
+        movieCount.textContent = "Không tải được phim";
     }
 }
 
@@ -64,7 +75,6 @@ async function loadMovies() {
 // ======================================
 
 function setupFilters() {
-
     categoryFilter.innerHTML =
         '<option value="">Tất cả thể loại</option>';
 
@@ -83,7 +93,6 @@ function setupFilters() {
 // ======================================
 
 function displayMovies(list) {
-
     movieList.innerHTML = "";
 
     movieCount.textContent =
@@ -92,12 +101,10 @@ function displayMovies(list) {
     if (list.length === 0) {
         movieList.innerHTML =
             '<div class="empty-message">Không tìm thấy bộ phim phù hợp.</div>';
-
         return;
     }
 
     list.forEach(movie => {
-
         const card = document.createElement("article");
         card.className = "movie-card";
 
@@ -112,7 +119,7 @@ function displayMovies(list) {
             image.alt = "Không tải được ảnh poster";
         };
 
-        // Nội dung thẻ phim
+        // Nội dung
         const content = document.createElement("div");
         content.className = "movie-card-content";
 
@@ -136,17 +143,18 @@ function displayMovies(list) {
             details.push(movie.year);
         }
 
-        if (movie.category) {
-            details.push(movie.category);
+        const movieCategories = getCategories(movie);
+
+        if (movieCategories.length > 0) {
+            details.push(movieCategories.join(", "));
         }
 
         info.textContent = details.join(" • ");
 
         content.append(title, description, info);
 
-        // Nút xem phim YouTube
+        // Nút xem phim
         if (movie.youtube) {
-
             const watchButton = document.createElement("a");
 
             watchButton.className = "watch-button";
@@ -159,7 +167,6 @@ function displayMovies(list) {
         }
 
         card.append(image, content);
-
         movieList.appendChild(card);
     });
 }
@@ -169,25 +176,26 @@ function displayMovies(list) {
 // ======================================
 
 function filterMovies() {
-
     const keyword = searchInput.value.trim().toLowerCase();
     const selectedCategory = categoryFilter.value;
     const sortType = sortFilter.value;
 
     let results = movies.filter(movie => {
-
         const title = (movie.title || "").toLowerCase();
-        const category = (movie.category || "").toLowerCase();
         const description = (movie.description || "").toLowerCase();
+
+        const movieCategories = getCategories(movie);
+
+        const categoryText = movieCategories.join(" ").toLowerCase();
 
         const matchKeyword =
             title.includes(keyword) ||
-            category.includes(keyword) ||
+            categoryText.includes(keyword) ||
             description.includes(keyword);
 
         const matchCategory =
             !selectedCategory ||
-            movie.category === selectedCategory;
+            movieCategories.includes(selectedCategory);
 
         return matchKeyword && matchCategory;
     });
@@ -222,13 +230,9 @@ function filterMovies() {
 // ======================================
 
 document.addEventListener("DOMContentLoaded", () => {
-
     loadMovies();
 
     searchInput.addEventListener("input", filterMovies);
-
     categoryFilter.addEventListener("change", filterMovies);
-
     sortFilter.addEventListener("change", filterMovies);
-
 });

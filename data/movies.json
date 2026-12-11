@@ -1,3 +1,4 @@
+
 [
   {
     "id": 1,
@@ -5,17 +6,16 @@
     "poster": "images/Phim-001.png",
     "description": "Kể về một người xuyên không và mở ra một quán net ở tu tiên giới",
     "year": null,
-    "category": ["Tu Tiên", "Hệ Thống", "Hoạt Hình Điêu Khắc Cát"]
+    "category": ["Tu tiên", "Hệ thống"],
     "youtube": "https://www.youtube.com/watch?v=P8fNgQVNkLQ"
   },
   {
-    "id":2,
+    "id": 2,
     "title": "Tội Phạm Hoàn Hảo",
     "poster": "images/Phim-002.png",
-    "description": "Một đài truyền hình về tội phạm, tội phim không thể thoát khỏi lưới trời nhưng đã xuất hiện một ngoại lệ",
+    "description": "Một đài truyền hình về tội phạm, tội phạm không thể thoát khỏi lưới trời nhưng đã xuất hiện một ngoại lệ",
     "year": null,
-    "category": ["Đô Thị", "Hệ Thống", "Hoạt Hình Điêu Khắc Cát"]
+    "category": ["Đô thị", "Hệ thống"],
     "youtube": "https://youtu.be/kxboD-MXIY0?si=UrSp1GVIIbD9jGDx"
   }
 ]
-

@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": 1,
+    "title": "Tiệm Net Khởi Nguyên",
+    "poster": "images/Phim-001.jpg.png",
+    "description": "Kể về một người xuyên không và mở ra một quán net ở tu tiên giới",
+    "year": null,
+    "category": "Hoạt hình điêu khắc cát",
+    "youtube": "https://www.youtube.com/watch?v=P8fNgQVNkLQ"
+  }
+]
+

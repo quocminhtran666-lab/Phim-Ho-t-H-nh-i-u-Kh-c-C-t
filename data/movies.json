@@ -19,6 +19,15 @@
     "youtube": "https://youtu.be/kxboD-MXIY0?si=UrSp1GVIIbD9jGDx"
   },
   {
+    "id": 3,
+    "title": "Tiểu Thảo Tu Tiên Ký",
+    "poster": "images/Phim-003.png",
+    "description": "Xuyên không thành một cọng linh thảo",
+    "year": null,
+    "category": ["Tu tiên", "Hệ thống"],
+    "youtube": "https://youtu.be/I5569aK_dO0?si=I60KGdq9yaN4BLnH"
+  },
+  {
     "id": 4,
     "title": "Khi Thiên Đạo Quân",
     "poster": "images/Phim-004.png",

@@ -283,10 +283,14 @@ main {
         minmax(190px, 1fr)
     );
     gap: 24px;
-}
 
-.loading {
-    color: var(--muted);
+    max-height: 700px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 12px;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* MOVIE CARD */

@@ -35,6 +35,14 @@
     "year": null,
     "category": ["Tu tiên", "Hệ thống"],
     "youtube": "https://youtu.be/JfnXOV8H2Rc?si=utjNW5Dw4MNfD3eq"
+  },
+  {
+    "id": 5,
+    "title": "Pháp Bảo Quy Tắc Hệ",
+    "poster": "images/Phim-005.png",
+    "description": "Xuyên không, hắn sở hữu những pháp bảo có chút không giống con người",
+    "year": null,
+    "category": ["Tu tiên", "Hệ thống"],
+    "youtube": "https://youtu.be/iVFZM93JKi8?si=r5NFeqa2Eug-zffy"
   }
-  
 ]

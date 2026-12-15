@@ -44,5 +44,41 @@
     "year": null,
     "category": ["Tu tiên", "Hệ thống"],
     "youtube": "https://youtu.be/iVFZM93JKi8?si=r5NFeqa2Eug-zffy"
-  }
+  },
+  {
+    "id": 6,
+    "title": "name",
+    "poster": "images/Phim-006.png",
+    "description": "tieusu",
+    "year": null,
+    "category": ["Tu tiên", "Hệ thống"],
+    "youtube": "https://youtu.be/iVFZM93JKi8?si=r5NFeqa2Eug-zffy"
+  },
+  {
+    "id": 7,
+    "title": "name",
+    "poster": "images/Phim-007.png",
+    "description": "tieuu",
+    "year": null,
+    "category": ["Tu tiên", "Hệ thống"],
+    "youtube": "https://youtu.be/iVFZM93JKi8?si=r5NFeqa2Eug-zffy"
+  },
+  {
+    "id": 8,
+    "title": "name",
+    "poster": "images/Phim-008.png",
+    "description": "",
+    "year": null,
+    "category": ["Tu tiên", "Hệ thống"],
+    "youtube": "https://youtu.be/iVFZM93JKi8?si=r5NFeqa2Eug-zffy"
+  },
+{
+    "id": 9,
+    "title": "name",
+    "poster": "images/Phim-009.png",
+    "description": "",
+    "year": null,
+    "category": ["Tu tiên", "Hệ thống"],
+    "youtube": "https://youtu.be/iVFZM93JKi8?si=r5NFeqa2Eug-zffy"
+  },
 ]
